@@ -21,9 +21,9 @@ for a in "$@"; do
 done
 
 WARNINGS=()
-say()  { printf '%s\n' "$*"; }
+if [ "$DRY" = 1 ]; then say() { printf '  (dry-run, nothing changed) %s\n' "$*"; }; else say() { printf '%s\n' "$*"; }; fi
 warn() { printf 'warning: %s\n' "$*" >&2; WARNINGS+=("$*"); }
-run()  { if [ "$DRY" = 1 ]; then printf '[dry-run] %s\n' "$*"; return 0; fi; "$@"; }
+run()  { if [ "$DRY" = 1 ]; then printf '[dry-run] would run: %s\n' "$*" >&2; return 0; fi; "$@"; }
 
 command -v gh  >/dev/null 2>&1 || { echo "error: the GitHub CLI (gh) is required: https://cli.github.com" >&2; exit 1; }
 command -v git >/dev/null 2>&1 || { echo "error: git is required" >&2; exit 1; }
@@ -51,7 +51,7 @@ fi
 
 api_try() { # api_try <what> <gh api args...>  -> runs, warns on failure with GitHub's message
   local what="$1"; shift
-  if [ "$DRY" = 1 ]; then printf '[dry-run] gh api %s\n' "$*"; return 0; fi
+  if [ "$DRY" = 1 ]; then printf '[dry-run] would call: gh api %s\n' "$*" >&2; return 0; fi
   local out; out="$(gh api "$@" 2>&1)" && return 0
   local msg; msg="$(printf '%s' "$out" | grep -o '"message":"[^"]*"' | head -1 | cut -d'"' -f4)"
   [ -n "$msg" ] || msg="$(printf '%s' "$out" | head -1)"
@@ -136,7 +136,7 @@ else
   STAGES="Idea,Planned,Approved,Building,Review,Hardening,Released"
   NUM="$(gh project list --owner "$OWNER" --format json -q ".projects[] | select(.title==\"$NAME\") | .number" 2>/dev/null | head -1)"
   if [ -z "$NUM" ]; then
-    if [ "$DRY" = 1 ]; then echo "[dry-run] gh project create --owner $OWNER --title $NAME"; NUM=0
+    if [ "$DRY" = 1 ]; then echo "[dry-run] would run: gh project create --owner $OWNER --title $NAME" >&2; NUM=0
     else NUM="$(gh project create --owner "$OWNER" --title "$NAME" --format json -q .number 2>/dev/null)"; fi
   fi
   if [ -z "$NUM" ]; then
