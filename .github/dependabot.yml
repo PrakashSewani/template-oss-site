@@ -6,6 +6,10 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     target-branch: dev
+    ignore:
+      # @astrojs/check (Astro's typecheck) only supports TypeScript 5 and 6. Remove this once its peer range allows 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

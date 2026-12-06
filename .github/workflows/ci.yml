@@ -26,7 +26,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      # No lockfile exists until /bootstrap runs `npm install` and commits package-lock.json.
+      # After that, `npm ci` is used and you can add `cache: npm` to the setup-node step above.
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
       - name: Run phase checks
         run: node .claude/hooks/run-checks.mjs

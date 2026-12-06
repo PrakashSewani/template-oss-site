@@ -30,7 +30,7 @@ If it stops on a missing token scope, give the human the exact `gh auth refresh`
 The stack is already chosen (Astro, static output, Cloudflare Workers static assets). Do this instead of a stack proposal:
 
 1. **Refresh versions live.** For every dependency in `package.json` run `npm view <pkg> version` (and `npm view <pkg> peerDependencies`
-   for `@astrojs/check`, which can lag behind the newest TypeScript). Update the ranges, then `npm install`. Update `wrangler.jsonc`'s
+   for `@astrojs/check`, which can lag behind the newest TypeScript). Update the ranges, then `npm install` and **commit `package-lock.json`** (CI uses `npm ci` once it exists; then add `cache: npm` to the `setup-node` step). Update `wrangler.jsonc`'s
    `compatibility_date` to today.
 2. **Fill `product.config.json`**: name, tagline, production `siteUrl` (ask for it), linked repo, primary CTA, three real features,
    category/platforms. Delete the sample features. Add `public/og.png` and set `ogImage` only if one exists.
