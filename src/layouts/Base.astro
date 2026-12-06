@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import { product } from '../lib/product';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description = product.tagline, image = product.ogImage, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} · ${product.name}` : `${product.name}: ${product.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? product.siteUrl).href;
+// Only emit an og:image when the project actually has one (set ogImage in product.config.json and add the file to public/).
+const ogImage = image ? new URL(image, Astro.site ?? product.siteUrl).href : undefined;
+const nav = [
+  { href: '/docs/', label: 'Docs' },
+  ...(product.pages.changelog ? [{ href: '/changelog/', label: 'Changelog' }] : []),
+  ...(product.pages.pricing ? [{ href: '/pricing/', label: 'Pricing' }] : []),
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: product.name,
+  description: product.tagline,
+  url: product.siteUrl,
+  applicationCategory: product.category,
+  operatingSystem: product.platforms,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="light dark" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={product.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/">{product.name}</a>
+      <nav aria-label="Primary">
+        {nav.map((item) => <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <p>© {new Date().getFullYear()} {product.name}</p>
+      <nav aria-label="Legal">
+        {product.pages.legal && <a href="/legal/privacy/">Privacy</a>}
+        {product.pages.legal && <a href="/legal/terms/">Terms</a>}
+        {product.repoUrl && <a href={product.repoUrl}>Source</a>}
+      </nav>
+    </footer>
+  </body>
+</html>

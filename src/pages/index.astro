@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { product } from '../lib/product';
+---
+
+<Base>
+  <section class="hero">
+    <h1>{product.name}</h1>
+    <p>{product.tagline}</p>
+    <a class="btn" href={product.primaryCta.href}>{product.primaryCta.label}</a>
+    {product.repoUrl && <a class="btn secondary" href={product.repoUrl}>View source</a>}
+  </section>
+
+  <section aria-label="Features" class="grid">
+    {product.features.map((f) => (
+      <article class="card">
+        <h3>{f.title}</h3>
+        <p>{f.body}</p>
+      </article>
+    ))}
+  </section>
+</Base>

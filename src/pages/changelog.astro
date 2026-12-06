@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { getReleases } from '../lib/product';
+
+const releases = await getReleases();
+---
+
+<Base title="Changelog" description="Release history">
+  <div class="prose">
+    <h1>Changelog</h1>
+    {releases.length === 0 ? (
+      <p>No releases published yet.</p>
+    ) : (
+      releases.map((r) => (
+        <article>
+          <h2><a href={r.url}>{r.name}</a></h2>
+          <p class="meta"><time datetime={r.date}>{new Date(r.date).toISOString().slice(0, 10)}</time></p>
+          <pre>{r.notes}</pre>
+        </article>
+      ))
+    )}
+  </div>
+</Base>

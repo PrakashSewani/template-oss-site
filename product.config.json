@@ -1,0 +1,19 @@
+{
+  "name": "{{TITLE}}",
+  "tagline": "{{VISION}}",
+  "siteUrl": "https://example.com",
+  "repo": "{{LINKED_REPO}}",
+  "repoUrl": "https://github.com/{{LINKED_REPO}}",
+  "releases": "github",
+  "category": "DeveloperApplication",
+  "platforms": "Any",
+  "ogImage": "",
+  "primaryCta": { "label": "Get started", "href": "/docs/getting-started/" },
+  "features": [
+    { "title": "Replace me", "body": "One concrete benefit, in the user's words." },
+    { "title": "Replace me too", "body": "Second benefit. Lead with outcomes, not mechanisms." },
+    { "title": "And one more", "body": "Third benefit. Three is plenty." }
+  ],
+  "pages": { "changelog": true, "pricing": false, "legal": false },
+  "waitlistUrl": ""
+}
