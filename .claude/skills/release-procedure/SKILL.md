@@ -1,5 +1,5 @@
 ---
-name: release
+name: release-procedure
 description: Prepare, ship and verify this project's release (dev -> main). Use from /release or when the user asks to ship, publish or deploy. The procedure section is filled in with the real, tested commands the first time you ship.
 ---
 

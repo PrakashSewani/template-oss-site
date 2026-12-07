@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Bootstrap this repository. Preferred name: $ARGUMENTS
 
-Load the `bootstrap` skill and follow it end to end. In short:
+Load the `project-setup` skill and follow it end to end. In short:
 
 1. Ask **one batch** of questions (name, one-line vision, who it is for, licence confirmation, linked repo for the product or site).
 2. Fill the `{{NAME}}`-style placeholders across the repo, `docs/product.md`, the first ADR and `docs/status.md`.

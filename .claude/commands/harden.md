@@ -10,6 +10,7 @@ The human is ending feature-first development and starting hardening. Focus: $AR
 2. Delegate sequentially, each after the previous finished and reported (never in parallel):
    - **qa**: tests per acceptance criterion, lint/format/coverage wiring, run `node .claude/hooks/run-checks.mjs harden`.
    - **security**: threat model, secrets, dependencies, code review. Findings become issues.
+   - **ux-reviewer**: run the `ux-review` skill on the built pages. Findings become issues.
    - **docs**: polish pass and command verification.
 3. For each issue that shipped, `node .claude/hooks/set-stage.mjs <n> hardening`.
 4. Report one short block: tests added, coverage, findings by severity (issue numbers), doc drift fixed, remaining blockers.

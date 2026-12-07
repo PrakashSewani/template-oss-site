@@ -21,8 +21,8 @@ Then append a `## Architect review` section to the issue (`gh issue comment` or 
 7. **ADR**: if the decision is load-bearing, write `docs/decisions/NNNN-<slug>.md` via the `adr` skill and link it.
 8. **Size check**: if it cannot ship as one reviewable PR, say `split` and propose the slices.
 
-## Stack selection (only at /bootstrap, apps and tools)
-Follow the `bootstrap` skill and its `references/stack-notes.md`. Distribution first. Resolve every version **live**, present
+## Stack selection (only at /bootstrap, in repos that ship without a stack)
+Follow the `project-setup` skill and its `references/stack-notes.md`. Distribution first. Resolve every version **live**, present
 stack + versions + why + rejected alternatives + cost/risk, then **wait for the human's confirmation** before scaffolding.
 After confirmation, fill `.claude/checks.json` with commands you actually ran.
 

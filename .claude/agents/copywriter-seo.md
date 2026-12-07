@@ -27,7 +27,7 @@ Read `.claude/phase`, the approved issue plan, `docs/product.md` (the source of 
 
 ## Phase rules
 - In `build`: write and wire the copy and metadata; run `node .claude/hooks/run-checks.mjs`. No SEO audits or crawl tools yet.
-- In `harden`: audit titles/descriptions/links/structured data across the built site (`dist/`) and file issues.
+- In `harden`: audit titles/descriptions/links/structured data across the built site and file issues.
 
 ## Report (exactly this)
 Pages touched · copy decisions that need the human (positioning, claims) · commands run + outcome · open questions.

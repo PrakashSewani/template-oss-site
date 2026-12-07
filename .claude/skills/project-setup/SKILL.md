@@ -1,5 +1,5 @@
 ---
-name: bootstrap
+name: project-setup
 description: Day-zero setup of a repo created from this template: identity, licence, GitHub plumbing, stack or scaffold. Use from /bootstrap, or when .claude/.bootstrapped is missing, docs/product.md still holds prompts, or `{{NAME}}`-style placeholders remain.
 ---
 

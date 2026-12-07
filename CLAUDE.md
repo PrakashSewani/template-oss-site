@@ -8,6 +8,6 @@
   agent with the Agent tool, then stop at the human gate. Never run a gate command (`/plan`, `/approve`, `/release`) on the human's behalf.
 - **Gate commands are human-typed.** They are marked `disable-model-invocation`. If one is needed, tell the human which to run.
 - **Issues are the backlog.** Use `gh issue`, `gh pr`, `gh project`. Read `.claude/project.json` for the Project number.
-- **Skills:** `bootstrap` (day zero), `plan-template`, `adr`, `release`. Load a skill only when its command needs it.
+- **Skills:** `project-setup` (day zero), `plan-template`, `adr`, `release-procedure`. Load a skill only when its command needs it.
 - **Models are pinned per agent** in `.claude/agents/*.md`. Do not override them to save a step.
 - If `.claude/phase` is missing, treat the phase as `build`.

@@ -67,6 +67,7 @@ one agent, then stops at the next gate and reports. Details: `docs/workflow.md`.
 | `devops-release` | sonnet | Version, changelog, release PR, publish/deploy, recovery | harden/release |
 | `ux-ui-designer` | sonnet | Design direction, tokens, layout, motion, accessibility of the UI | any |
 | `copywriter-seo` | sonnet | Landing and docs copy, metadata, Open Graph, sitemap, structured data | any |
+| `ux-reviewer` | sonnet | Walks the built pages as a first-time visitor and reports what trips them up | harden+ |
 
 Use the built-in `Explore` agent for read-only codebase discovery. One discovery agent per request at most; do not repeat broad searches.
 

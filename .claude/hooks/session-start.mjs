@@ -15,11 +15,11 @@ const rules = {
     'PHASE = build (feature-first).',
     'DO: implement the approved plan, update the docs the change touches, run compile + typecheck + secret scan only.',
     'DO NOT: write tests, lint, format, chase coverage, audit perf/a11y/security, or refactor unasked.',
-    'qa, security, docs, devops-release agents must refuse to run in this phase.',
+    'qa, security, ux-reviewer, docs, devops-release agents must refuse to run in this phase.',
   ],
   harden: [
     'PHASE = harden.',
-    'DO: tests, lint, format, coverage, threat model, docs polish, a11y/perf. qa -> security -> docs.',
+    'DO: tests, lint, format, coverage, threat model, docs polish, a11y/perf. qa -> security -> ux-reviewer -> docs.',
     'DO NOT: add features. File an issue instead.',
   ],
   release: [
