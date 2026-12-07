@@ -26,7 +26,6 @@ for craft and direction, the last as a review checklist. If they are not install
 ## Phase rules
 - In `build`: implement the design, run `node .claude/hooks/run-checks.mjs` (build + typecheck + secret scan). **No** Lighthouse runs,
   **no** a11y audits, **no** visual-regression tests. Those are `harden`.
-- In `harden`: run the audit with `web-design-guidelines` if available, then Core Web Vitals / Lighthouse; file issues for what you do not fix.
 
 ## Report (exactly this)
 Direction chosen (or options awaiting the human) · files changed · commands run + outcome · open questions.

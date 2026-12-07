@@ -7,7 +7,7 @@ description: Review built web pages or app screens for usability, mobile behavio
 
 ## Method
 1. Name the visitor and the one or two tasks they came to do (from `docs/product.md` or the client brief).
-2. Run the app and **look at it**: use a browser tool if the session has one (Playwright, Claude in Chrome), at about 375px and 1280px wide.
+2. Run the app and **look at it**: use a browser tool if you have one (Playwright), at about 375px and 1280px wide.
    Without a browser, review the built HTML/CSS and say plainly that nothing was seen rendered.
 3. Do each task start to finish, then try to break it: empty, long, wrong and slow.
 4. If installed, also use `design:design-critique`, `design:accessibility-review`, `web-design-guidelines` or `ui-ux-pro-max`. They are optional.
@@ -21,7 +21,9 @@ description: Review built web pages or app screens for usability, mobile behavio
 - **States:** loading, empty, error and success all exist; destructive actions can be undone or confirmed.
 - **Accessibility basics (WCAG 2.2 AA):** keyboard reaches everything with visible focus and no traps, contrast 4.5:1 for text, alt text,
   one `h1` and ordered headings, works at 200% zoom, respects reduced motion. This is a quick pass, not a certification.
-- **Trust and speed:** contact details and privacy page are findable; no layout jumps or oversized images.
+- **Trust:** contact details and privacy page are findable.
+- **Speed:** no layout jumps or oversized images. If Lighthouse can run here, run it on the key pages and report Core Web Vitals problems;
+  if it cannot, list speed under *not checked*.
 
 ## Report
 Ranked `blocker` / `major` / `minor`. Each: where (page, width), what the visitor experiences, the smallest fix. Then what was **not** checked.

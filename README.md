@@ -33,6 +33,6 @@ Work flows through GitHub Issues with human-approved gates, built by a small tea
 | `/approve <#>` | **G2.** Accept the reviewed plan; it is queued |
 | `/build <#>` | Implement on a feature branch, PR into `dev` |
 | `/review <#>` | Review the PR against the plan; you merge (**G3**) |
-| `/harden` | Switch to hardening: tests, security, docs |
+| `/harden` | Switch to hardening: tests, security, UX review, docs |
 | `/release` | **G4.** Version, changelog, `dev` to `main` |
 | `/phase`, `/status` | Show or switch the phase; cheap status board |

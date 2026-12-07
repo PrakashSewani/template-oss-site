@@ -14,7 +14,7 @@ Read it before doing anything; it decides what you may spend effort on.
 | `harden` | Make it trustworthy | Everything in `build` + tests, lint, format, coverage, threat model, docs polish, a11y/perf | New features (file an issue instead) |
 | `release` | Ship it | Version, changelog, tag, promote `dev` to `main`, publish/deploy | Anything not on the release checklist |
 
-`/phase` shows or switches it. Only the human switches phases. QA, Security, Docs and DevOps/Release **refuse to run in `build`**.
+`/phase` shows or switches it. Only the human switches phases. QA, Security, UX Reviewer, Docs and DevOps/Release **refuse to run in `build`**.
 
 ## The rules
 
@@ -44,7 +44,7 @@ Read it before doing anything; it decides what you may spend effort on.
 /build <#>          -> implementer on feat/<n>-<slug> -> PR into dev -> stage:building
 /review <#>         -> code-reviewer checks the diff against the approved plan -> stage:review
   G3  you merge the PR into dev
-/harden             -> sets phase=harden; qa -> security -> docs                   -> stage:hardening
+/harden             -> sets phase=harden; qa -> security -> ux-reviewer -> docs                   -> stage:hardening
   G4  you run /release          (approves the release)
 /release            -> devops-release: version, changelog, dev -> main PR, publish -> stage:released
 ```

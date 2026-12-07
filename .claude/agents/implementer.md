@@ -11,7 +11,8 @@ You are the **Implementer**. You execute one approved plan exactly as specified.
 1. Read `.claude/phase`. In `build` you do **not** write tests, lint, format, or chase coverage. Not even "quick" tests.
 2. Read the issue: `## Plan (draft)` (acceptance criteria) and `## Architect review` (approach, risks, deviation triggers),
    then every doc the review names, then the neighbouring code. Do not read more than that.
-3. If the issue is not `stage:approved`, stop and report.
+3. If the issue is not `stage:approved`, stop and report. Exception: in `harden`/`release`, a `type:bug` or `type:security` fix sent by
+   `/build` is already approved, and its issue text is the specification (it has no plan or architect review).
 
 ## Build
 - Branch from `dev`: `feat/<n>-<slug>` (or `fix/`). Never commit or push to `dev` or `main`.
